@@ -1,5 +1,6 @@
-import { Fragment, useMemo, useState } from "react";
+import { Fragment, useEffect, useMemo, useState } from "react";
 import { analyze, transform } from "./api";
+import HowItWorks, { DOCS_HASH } from "./HowItWorks";
 import {
   cutoffProblem,
   initialCutoffs,
@@ -571,6 +572,33 @@ function SparseNotice({
   );
 }
 
+/** The address after "#", kept in sync so the browser's Back button works. */
+function useHash(): string {
+  const [hash, setHash] = useState(() => window.location.hash);
+  useEffect(() => {
+    const update = () => setHash(window.location.hash);
+    window.addEventListener("hashchange", update);
+    return () => window.removeEventListener("hashchange", update);
+  }, []);
+  return hash;
+}
+
+/** The app's title row: the title and a link to the docs, or on the docs a way back. */
+function PageHeader({ onDocs }: { onDocs: boolean }) {
+  return (
+    <header className="page-header">
+      {onDocs ? (
+        <a href="#/">← Back to cleaning</a>
+      ) : (
+        <>
+          <h1>Data Cleaner</h1>
+          <a href={DOCS_HASH}>How cleaning works</a>
+        </>
+      )}
+    </header>
+  );
+}
+
 function download(blob: Blob, filename: string) {
   const url = URL.createObjectURL(blob);
   const a = document.createElement("a");
@@ -619,6 +647,17 @@ export default function App() {
   const [choices, setChoices] = useState<Record<string, Choice>>({});
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  // "#/how-it-works" (or "#/how-it-works/<section>") shows the docs page. Everything else,
+  // including the cards' own anchors like "#outliers", shows the cleaner. State lives here,
+  // so going to the docs and back keeps the file and every choice.
+  const hash = useHash();
+  const onDocs = hash === DOCS_HASH || hash.startsWith(`${DOCS_HASH}/`);
+  const docsSection = hash.startsWith(`${DOCS_HASH}/`) ? hash.slice(DOCS_HASH.length + 1) : null;
+  // Back from the docs starts at the top, not at the docs' scroll position.
+  useEffect(() => {
+    if (!onDocs) window.scrollTo(0, 0);
+  }, [onDocs]);
+
   // Columns the user added an invalid-values rule for.
   const [userRules, setUserRules] = useState<string[]>([]);
   // Mostly empty columns the user chose to keep. The others are removed.
@@ -779,9 +818,18 @@ export default function App() {
     return choice.rule ? rangeProblem(choice.rule.min, choice.rule.max, "Limit") !== null : false;
   });
 
+  if (onDocs) {
+    return (
+      <main>
+        <PageHeader onDocs />
+        <HowItWorks section={docsSection} />
+      </main>
+    );
+  }
+
   return (
     <main>
-      <h1>Data Cleaner</h1>
+      <PageHeader onDocs={false} />
       <p className="privacy">
         Your file is processed in memory and never stored. Nothing is saved on the server.
       </p>

@@ -44,7 +44,7 @@ Steps always run in a **fixed order** (the order above), not the order they were
 | Data type mismatch | Text in a number column | Column is at least 80% numbers; the rest is flagged |
 | Duplicate rows | Rows that repeat exactly | Count is the extra copies a fix would remove |
 
-Thresholds live in `backend/app/values.py` and `backend/app/categories.py`.
+Thresholds live in `backend/app/values.py` and `backend/app/categories.py`. They are explained to users on the in-app "How cleaning works" page (`frontend/src/HowItWorks.tsx`, at `#/how-it-works`), so update both together.
 
 ### Reviewing inconsistent categories
 
@@ -117,6 +117,7 @@ backend/            FastAPI + pandas
     transform.py    applies fix steps in fixed order
   tests/
 frontend/           React + TypeScript (Vite)
+  src/HowItWorks.tsx  the "How cleaning works" page: every check, fix and fill rule
 ```
 
 ## Running locally
