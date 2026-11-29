@@ -41,6 +41,120 @@ h1 {
   margin-bottom: 0.25rem;
 }
 
+/* Title and the docs link on one row; on the docs page, just the way back. */
+.page-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.25rem 1rem;
+}
+
+.page-header a {
+  color: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-underline-offset: 2px;
+}
+
+.page-header h1 {
+  margin-top: 0;
+}
+
+main:has(> .doc) .page-header {
+  margin-bottom: 1.5rem;
+}
+
+/* --- "How cleaning works" --- */
+.doc h1 {
+  margin: 0 0 0.5rem;
+}
+
+.doc .lede {
+  margin-top: 0;
+  opacity: 0.8;
+}
+
+.doc section {
+  margin-top: 2rem;
+  /* Leave a little room above a section scrolled to from the contents. */
+  scroll-margin-top: 1rem;
+}
+
+.doc h2 {
+  margin: 0 0 0.5rem;
+  padding-bottom: 0.35rem;
+  border-bottom: 1px solid color-mix(in srgb, currentColor 15%, transparent);
+  font-size: 1.15rem;
+}
+
+.doc h3 {
+  margin: 1.25rem 0 0.4rem;
+  font-size: 1rem;
+}
+
+.doc p,
+.doc li {
+  line-height: 1.6;
+}
+
+.doc ul,
+.doc ol {
+  padding-left: 1.25rem;
+}
+
+.doc li + li {
+  margin-top: 0.3rem;
+}
+
+.doc a {
+  color: inherit;
+  text-underline-offset: 2px;
+}
+
+.doc code {
+  padding: 0.05rem 0.3rem;
+  border-radius: 4px;
+  background: color-mix(in srgb, currentColor 10%, transparent);
+  font-size: 0.85em;
+}
+
+.doc .toc {
+  margin: 1rem 0 0;
+  padding: 0.75rem 1rem 0.75rem 2rem;
+  border: 1px solid color-mix(in srgb, currentColor 25%, transparent);
+  border-radius: 8px;
+  font-size: 0.9rem;
+}
+
+.doc .toc li + li {
+  margin-top: 0.15rem;
+}
+
+.doc table {
+  width: 100%;
+  margin: 0.5rem 0;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+}
+
+.doc th,
+.doc td {
+  padding: 0.4rem 0.5rem;
+  border-bottom: 1px solid color-mix(in srgb, currentColor 15%, transparent);
+  text-align: left;
+  vertical-align: top;
+}
+
+.doc th {
+  font-weight: 600;
+  opacity: 0.7;
+}
+
+.doc tr:last-child td {
+  border-bottom: 0;
+}
+
 .privacy {
   margin-top: 0;
   opacity: 0.7;
